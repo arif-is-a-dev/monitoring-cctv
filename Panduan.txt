@@ -1,0 +1,195 @@
+MONITORING CCTV   /   EZVIZ CS-C6N
+Pemantau wajah untuk Windows
+
+Delapan kamera di LAN
+• Judul mengikuti posisi pada gambar studio. K01 Lorong 1, K02 Studio 1,
+  K03 Lorong 2, K04 Gudang, K05 Studio 2, K06 Studio 3, K07 Parkiran,
+  K08 Studio 4. Periksa lagi jika IP kamera berubah.
+• Tombol Studio hanya menawarkan K02, K05, K06 dan K08. Setelah host
+  diberi tahu, klik Mulai untuk sesi live yang ingin dipantau. Hentikan
+  setelah sesi berakhir. Menutup panel tidak menghentikan sesi.
+• Silero VAD memproses audio lokal melalui FFmpeg di PATH. Setelah
+  15 detik tanpa ucapan terdeteksi, peringatan muncul di layar. Ini
+  pengukuran suara ruangan, bukan identifikasi pembicara. Tidak ada
+  rekaman suara yang disimpan. Sumber model dan lisensi ada di
+  https://github.com/snakers4/silero-vad dan model/LICENSE-silero.txt.
+• Buka Semua Kamera.cmd satu kali. Setiap kamera memakai daftar wajah
+  yang sama dan pelacakan terpisah. Jangan buka monitor lain untuk kamera
+  yang sama jika tidak ingin log ganda.
+• Nomor 01–08 mengikuti urutan IP 192.168.1.18, .39, .52, .84, .121,
+  .153, .154, .162. Pemetaan mengikuti alamat IP, bukan posisi fisik.
+• LIVE menunjukkan video masuk. AI menunjukkan analisis bingkai aktif,
+  termasuk saat tidak ada wajah. Klik dua kali atau tekan 1–8 untuk
+  memperbesar tampilan. Esc untuk kembali, F11 untuk layar penuh.
+• Analisis kedelapan kamera memakai aliran ringan, termasuk saat tampilan
+  diperbesar. Gambar utama hanya digunakan untuk melihat detail. Wajah kecil
+  atau jauh bisa terlewat. Arahkan kamera agar wajah terlihat cukup besar.
+• Buka Log & foto. Cari K01 hingga K08 atau IP. Klik foto untuk membuka
+  detail. Nama kamera dan IP juga ada di CSV dan ZIP. Log lama tanpa
+  keterangan kamera ditandai tanda pisah. Kelola wajah tersedia di jendela
+  log. Untuk pendaftaran langsung dari CCTV gunakan aplikasi satu kamera.
+• Foto otomatis berupa potongan area kepala per kejadian Tidak dikenal.
+  Foto mengikuti masa simpan log 30 hari. Nomor kamera dan IP disimpan
+  tanpa enkripsi. Tidak ada perekaman video di monitor ini.
+
+Mulai
+1. Buka “Mulai Monitoring CCTV.cmd”. Simpan semua berkas dan folder model bersama.
+2. Pilih Kelola wajah dan ketik satu nama atau pilih nama yang sudah ada.
+   Ikuti petunjuk “Satu nama untuk tiga sudut” di bawah.
+3. Pilih Uji video untuk mencoba MP4/AVI dari PC, atau hubungkan kamera
+   seperti di bawah. Uji video menampilkan waktu sejak awal video dan log
+   sementara saja. Klik Tutup uji untuk kembali ke riwayat CCTV.
+
+Pendaftaran video
+• Di Kelola wajah, isi nama atau pilih orang lalu klik Daftar via video.
+  Pilih CCTV yang terhubung, Webcam atau Video HP dari berkas lokal.
+  Ambil video satu orang dengan izin. Lihat ke depan lalu menoleh perlahan
+  ke kiri, kanan, sedikit ke atas dan bawah. Pastikan wajah cukup dekat.
+• Kamera berjalan 20 detik. Untuk berkas diproses hingga 30 detik pertama.
+  Bingkai buram, terlalu mirip atau dengan jumlah wajah selain satu disaring.
+  Periksa 3–15 contoh sebelum klik Simpan satu label. Jika ada orang lain,
+  tutup dan ulangi. Contoh ditambahkan ke label, data lama tetap ada.
+  Modul pendaftaran hanya menyimpan ciri wajah. Log CCTV tetap berjalan.
+
+Satu nama untuk tiga sudut
+• Buka Kelola wajah saat video berjalan. Gunakan contoh orang yang sudah
+  memberi izin. Pastikan hanya satu wajah terlihat jelas saat mengambil contoh.
+• Pilih nama terdaftar untuk menambah sudut pada orang yang sama. Jangan
+  menambahkan kata kiri, kanan atau depan ke namanya.
+• Saat orang menghadap kamera, klik Ambil CCTV di kolom Depan. Minta ia
+  menoleh sedikit ke kiri dan ke kanan, lalu klik Ambil CCTV di kolom yang
+  sesuai. Arah dipilih sendiri. Kedua mata sebaiknya masih terlihat.
+• Sebagai alternatif, gunakan Pilih foto di tiap kolom. Anda bisa mencampur
+  foto dan contoh CCTV. Periksa pratinjau. Klik ulang untuk mengganti contoh
+  atau Batal untuk mengosongkan satu kolom sebelum menyimpan.
+• Klik Simpan satu label, lalu Selesai. Perubahan langsung digunakan selama
+  video berjalan. Satu sudut cukup untuk mulai. Semua sudut memakai satu
+  nama di gambar dan log. Contoh lama tetap dipakai dan tidak perlu diulang.
+• Pencocokan juga menggunakan ciri dari pantulan setiap contoh baru.
+  Foto asli dari kedua sisi tetap lebih baik untuk mempelajari perbedaan
+  kedua sisi wajah. Saat wajah menyamping penuh, deteksi bisa terputus.
+
+Hubungkan kamera
+• Sambungkan PC dan CS-C6N ke jaringan lokal yang sama. HP bisa menonton
+  lewat internet meski komputer belum dapat menjangkau kamera di LAN.
+• Klik Cari IP. Fitur ini memakai penemuan ONVIF lokal. Dukungan tergantung
+  varian dan firmware. Cocokkan alamat dengan perangkat Anda sebelum login.
+• Jika pencarian kosong, buka profil di aplikasi EZVIZ, lalu Pengaturan
+  dan LAN Live View bila tersedia. Alamat juga bisa dilihat pada daftar
+  perangkat terhubung di router. Cari alamat IPv4 lokal milik kamera.
+  Jangan mengisi alamat publik, alamat PC, alamat router, atau URL lengkap.
+• Isi sandi akses lokal/enkripsi kamera. Jika belum pernah diganti, coba
+  kode verifikasi pada label kamera. Huruf besar dan kecil berpengaruh.
+  Simpan kode hanya untuk Anda. Program tidak memerlukan sandi akun EZVIZ.
+• Klik Hubungkan. Alamat IP diingat sesudah video diterima. Sandi hanya
+  dipakai selama koneksi.
+• Jika gagal, periksa apakah RTSP diaktifkan pada kamera jika menunya
+  tersedia, port lokal 554 dapat dijangkau, dan jaringan tamu tidak
+  mengisolasi perangkat. Program memakai akun lokal admin dan jalur
+  /ch1/main. Opsi Aliran ringan mencoba /ch1/sub bila didukung.
+  Gunakan jaringan tepercaya. Jangan membuka port ke internet.
+• Tampilan dengan label hanya ada di jendela Monitoring CCTV di PC. Gambar di HP
+  dan rekaman asli kamera tidak berubah. Biarkan program terbuka dan
+  PC tetap menyala selama pemantauan.
+
+Mencari log
+• Ketik nama, tanggal atau jam di bawah judul Log wajah. Contoh “Arif 19/12”
+  mencari nama Arif pada 19 Desember. Gunakan “12:30” untuk mencari per menit.
+• Pilih Semua, Dikenal, Tidak dikenal atau Ada foto di menu sebelah kanan.
+  Pencarian berlaku untuk seluruh halaman dan dapat digabung dengan filter.
+• Ekspor CSV dan ZIP mengikuti hasil pencarian. Klik Reset filter untuk
+  kembali ke semua kejadian. Selama filter aktif tombol Hapus log disembunyikan.
+
+Membaca log
+• Hijau menunjukkan kecocokan dengan nama yang didaftarkan. Kuning
+  berarti “Tidak dikenal” termasuk ketika gambar belum cukup jelas.
+  Hasil dapat salah. Wajah membelakangi kamera, kecil, tertutup atau
+  gelap bisa terlewat. Program tidak menghitung orang yang membelakangi
+  kamera dan tidak memverifikasi apakah wajah berasal dari orang hidup.
+• Nama perlu tiga kecocokan berturut-turut. Dua wajah yang bersaing
+  untuk nama yang sama akan ditampilkan sebagai Tidak dikenal.
+  Kemiripan kosinus minimal 0,62 dan selisih antarnama minimal 0,12.
+  Satu contoh unik perlu 0,68. Untuk beberapa contoh, skor kedua minimal
+  0,50. Mulai empat contoh, skor ketiga minimal 0,48.
+  Nama dilepas ketika kecocokan hilang. Hasil tetap bisa keliru.
+  Wajah tak dikenal perlu tiga deteksi selama minimal 0,45 detik.
+  Jika kemudian dikenali pada lintasan yang sama, nama di log diperbarui.
+• Satu lintasan wajah dicatat sekali. Nama yang sama baru dicatat lagi
+  setelah sekitar 10 detik tidak terlihat dalam sesi yang sama. Wajah tak
+  dikenal dapat tercatat lagi jika pelacakan terputus. Waktu mengikuti PC.
+• Setiap halaman memuat hingga 100 kejadian. Gunakan Baru dan Lama
+  untuk berpindah halaman. Klik ganda baris untuk membuka detail.
+  Hapus log menghapus riwayat dan fotonya, tetapi wajah terdaftar tetap ada.
+  Hapus pilihan di Kelola wajah menghapus semua contoh untuk satu nama.
+  Log lama dan salinan CSV terpisah dari daftar wajah.
+
+Foto pengunjung tidak dikenal
+• Saat log “Tidak dikenal” dibuat, Monitoring CCTV menyimpan satu potongan gambar
+  area kepala dari bingkai CCTV untuk kejadian itu. Foto tidak diambil untuk
+  setiap tulisan kuning sesaat. Jika wajah kemudian dikenali dalam lintasan
+  yang sama, Monitoring CCTV mengoreksi nama dan menghapus foto dari log tersebut.
+  Foto hanya tersedia untuk kejadian baru sejak pembaruan ini.
+• Klik gambar kecil di kolom Foto untuk melihat hasilnya. Waktu terdeteksi
+  adalah awal lintasan. Waktu foto adalah saat deteksi memenuhi syarat.
+  Klik Simpan JPG untuk menyimpan salinan foto yang sedang dibuka.
+• Ekspor log + foto (.zip) menyertakan Log-Monitoring CCTV.csv dan gambar JPG dalam
+  folder Foto. Kolom Berkas foto menunjukkan gambar yang sesuai untuk tiap
+  kejadian. Ekspor CSV menyimpan log teks saja. Keduanya mencakup semua
+  halaman yang sesuai dengan filter. Hasil ekspor tidak dienkripsi dan tetap ada setelah
+  log dihapus. Simpan di tempat yang aman dan hapus jika sudah tidak perlu.
+• Pada Uji video, foto dan log hanya ditampilkan sementara di memori.
+
+Data lokal
+• Basis data ada di %LOCALAPPDATA%\LintasC6N\lintas.sqlite.
+  Nama, ciri wajah terdaftar dan foto log dilindungi dengan Windows DPAPI.
+  Waktu, sudut contoh dan IP lokal tersimpan tanpa enkripsi. Log beserta
+  foto yang lebih dari 30 hari dibersihkan saat aplikasi dibuka dan tiap jam.
+  Contoh wajah terdaftar disimpan sampai dihapus. Monitoring CCTV tidak menyimpan
+  rekaman video, audio atau vektor ciri wajah pengunjung tak dikenal ke disk.
+• Gunakan hanya di area yang boleh Anda pantau. Beri tahu orang yang
+  melintas dan batasi akses ke PC serta berkas hasil ekspor.
+
+Instalasi jika pindah ke PC Windows lain
+Gunakan Python 3.13 64-bit dengan Tcl/Tk. Buka terminal di folder ini lalu
+jalankan dua perintah berikut. Model sudah tersedia dalam folder model.
+
+python -m pip install -r requirements.txt
+python -B pantau.pyw
+
+Rujukan
+https://support.ezviz.com/faq/article/How-to-set-up-C6N-TY1-TY2-as-a-webcam
+https://support.ezviz.com/faq/article/Whether-EZVIZ-devices-support-ONVIF-protocol
+https://support.ezviz.com/faq/article/How-should-I-set-the-login-password-for-local-connectivity-features-supported
+https://docs.opencv.org/4.x/d0/dd4/tutorial_dnn_face.html
+https://github.com/opencv/opencv_zoo/tree/main/models/face_detection_yunet
+https://github.com/opencv/opencv_zoo/tree/main/models/face_recognition_sface
+
+Model YuNet dan SFace dari OpenCV Zoo disertakan tanpa modifikasi.
+Lisensi masing-masing ada di folder model.
+
+
+Studio AI dan DeepSeek
+• Dari Semua Kamera, buka Studio AI. Pilih studio dan klik Mulai saat
+  host sudah mengetahui pemantauan. Hentikan setelah live. Menutup panel
+  saja tidak menghentikan sesi. Hanya K02, K05, K06 dan K08 yang tersedia.
+• Silero mendeteksi ucapan. Whisper Base mentranskripsi bahasa Indonesia
+  di PC per blok sekitar 10 detik. Pengulangan memakai hitungan tiga kata
+  berturut-turut dalam dua menit terakhir. Suara orang lain bisa ikut masuk.
+  Hindari percakapan pribadi dan periksa ulang teks sebelum menindaklanjuti.
+• Di Pengaturan DeepSeek pilih deepseek-v4-flash-token. Kunci dilindungi
+  dengan DPAPI di %LOCALAPPDATA%\LintasC6N\studio.key. Biarkan kolom
+  kosong untuk mempertahankan kunci. Hapus kunci hanya menghapus salinan
+  lokal. Cabut kunci dari dasbor Geraikita bila sudah tidak digunakan.
+• Pengiriman teks ke https://ai.geraikita.com/v1/chat/completions mati
+  setiap aplikasi dibuka. Centang lalu Simpan hanya jika pengiriman sudah
+  disetujui. Ini berlaku bagi semua studio aktif. Transkrip baru dan fokus
+  saran diproses oleh penyedia. Audio dan gambar tidak dikirim ke DeepSeek.
+  Menonaktifkan tidak membatalkan permintaan yang sudah terkirim.
+• Bawaan jeda 15 detik, repetisi 5 kali, interval API 120 detik per studio,
+  batas 20 percobaan per pembukaan aplikasi termasuk tes. Batas jumlah
+  permintaan bukan batas rupiah. Tagihan bergantung jumlah token penyedia.
+  Simpan & uji memakai teks fiktif dan dapat dikenakan biaya.
+• Aplikasi tidak menyimpan audio atau transkrip ke disk. Log wajah terpisah.
+  Model lokal dari https://huggingface.co/Systran/faster-whisper-base
+  dan https://github.com/SYSTRAN/faster-whisper. Folder vendor berisi
+  paket untuk Python 3.13 Windows x64. FFmpeg perlu tersedia di PATH.

@@ -1,0 +1,10 @@
+*
+!/.gitignore
+!/*.py
+!/*.pyw
+!/*.cmd
+!/*.txt
+!/README.md
+!/model/
+!/model/LICENSE*.txt
+!/model/*.onnx
